@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiloh 2026 · Columbus, Ohio (EST)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream-1:#fdf3ea; --cream-2:#fbe6d4; --cream-3:#f6d6bf;
+    --ink:#2c0f07; --ink-soft:#7a5345; --ink-faint:#a9826f;
+    --red-1:#7c0d10; --red-2:#b81519; --red-3:#d93a2b;
+    --gold-1:#f2a01c; --gold-2:#ffc23d; --gold-3:#ffd166;
+    --orange:#f26a1b; --orange-br:#ff7d1a;
+    --card:#fffdfb; --card-bd:rgba(120,60,30,.13);
+    --shadow:0 18px 40px -22px rgba(120,40,10,.45);
+    --font-display:'Anton',Impact,sans-serif;
+    --font-cond:'Oswald',sans-serif;
+    --font-body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--cream-1);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.34em;font-weight:600;font-size:12px;color:var(--orange)}
+  .mono{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.18em}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(120% 90% at 78% 8%, rgba(255,140,40,.40), transparent 55%),
+      radial-gradient(100% 80% at 10% 100%, rgba(216,58,43,.42), transparent 60%),
+      linear-gradient(160deg,#200904 0%,#3a0f07 48%,#5a160a 100%);
+    padding:46px 0 0;
+  }
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:120px;
+    background:linear-gradient(to bottom,transparent,var(--cream-1));pointer-events:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brandmark{display:flex;align-items:center;gap:12px}
+  .shield{width:40px;height:40px;border-radius:11px;flex:none;
+    background:linear-gradient(150deg,var(--gold-2),var(--orange));
+    display:grid;place-items:center;font-family:var(--font-display);color:#2c0f07;font-size:20px;box-shadow:0 6px 18px -6px rgba(255,160,40,.7)}
+  .brandmark small{display:block;font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.2em;font-size:10px;color:#ffd9b8;line-height:1.5}
+  .brandmark b{font-family:var(--font-cond);font-weight:600;font-size:14px;letter-spacing:.04em}
+  .tz-pill{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.16em;font-size:11px;
+    border:1px solid rgba(255,255,255,.28);color:#ffe6cf;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06)}
+
+  .hero-main{padding:34px 0 150px;position:relative;z-index:2}
+  .hero-eyebrow{color:var(--gold-3);letter-spacing:.38em}
+  .hero h1{
+    font-family:var(--font-display);font-weight:400;line-height:.92;
+    font-size:clamp(52px,12vw,138px);letter-spacing:.005em;margin:14px 0 6px;
+    text-transform:uppercase;
+    background:linear-gradient(180deg,#fff 30%,#ffd9b0);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .church{font-family:var(--font-cond);font-weight:600;text-transform:uppercase;letter-spacing:.22em;
+    font-size:clamp(14px,2.4vw,20px);color:#fff;margin-top:6px}
+  .hero .sub{font-size:15px;color:#f4c8ac;margin-top:12px;max-width:560px;line-height:1.6}
+  .hero .estnote{display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.14em;font-size:12px;
+    color:#2c0f07;background:linear-gradient(120deg,var(--gold-2),var(--gold-3));padding:8px 15px;border-radius:999px;font-weight:600}
+
+  .countdown-card{
+    position:absolute;left:22px;right:22px;bottom:34px;z-index:3;max-width:1136px;margin:0 auto;
+    background:rgba(255,253,251,.94);backdrop-filter:blur(8px);
+    border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(255,220,190,.5);
+    padding:20px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 34px;justify-content:space-between;
+  }
+  @media(min-width:760px){.countdown-card{left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 44px)}}
+  .cd-left .lbl{color:var(--orange);font-size:11px;letter-spacing:.26em}
+  .cd-left .svc{font-family:var(--font-display);text-transform:uppercase;font-size:clamp(24px,4vw,34px);color:var(--ink);line-height:1;margin:6px 0 4px}
+  .cd-left .when{font-family:var(--font-cond);font-weight:500;color:var(--ink-soft);letter-spacing:.04em;font-size:14px}
+  .cd-left .when b{color:var(--red-2)}
+  .cd-toggle{display:inline-flex;margin-top:12px;border:1px solid var(--card-bd);border-radius:999px;overflow:hidden}
+  .cd-toggle button{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;
+    border:0;background:transparent;color:var(--ink-soft);padding:7px 15px;cursor:pointer;transition:.2s}
+  .cd-toggle button.on{background:var(--ink);color:#fff}
+  .clock{display:flex;gap:12px}
+  .clock .unit{text-align:center;min-width:58px}
+  .clock .num{font-family:var(--font-display);font-size:clamp(34px,6vw,52px);line-height:1;
+    background:linear-gradient(180deg,var(--orange-br),var(--red-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .clock .cap{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.2em;font-size:10px;color:var(--ink-faint);margin-top:7px}
+  .clock .sep{font-family:var(--font-display);font-size:34px;color:var(--cream-3);align-self:flex-start;margin-top:2px}
+  .live-flag{display:none;align-items:center;gap:9px;font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.18em;font-weight:600;color:var(--red-2);font-size:15px}
+  .live-flag .dot{width:11px;height:11px;border-radius:50%;background:var(--red-3);box-shadow:0 0 0 0 rgba(217,58,43,.6);animation:livePulse 1.4s infinite}
+  @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(217,58,43,.55)}70%{box-shadow:0 0 0 12px rgba(217,58,43,0)}100%{box-shadow:0 0 0 0 rgba(217,58,43,0)}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block{padding:72px 0}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:10px}
+  .sec-head h2{font-family:var(--font-display);text-transform:uppercase;font-weight:400;line-height:.95;
+    font-size:clamp(30px,5.4vw,58px);color:var(--ink)}
+  .sec-head h2 span{color:var(--orange)}
+  .sec-sub{color:var(--ink-soft);max-width:520px;font-size:15px;line-height:1.6;margin-top:10px}
+
+  /* ---------- TIMELINE ---------- */
+  .tl-wrap{position:relative;margin-top:40px}
+  .tl-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+  .tl-path{fill:none;stroke:url(#tlgrad);stroke-width:4;stroke-linecap:round;
+    stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1)}
+  .tl-wrap.go .tl-path{stroke-dashoffset:0}
+  .tl-row{display:flex;gap:16px;align-items:stretch;position:relative;z-index:2}
+  .daycard{
+    flex:1 1 0;min-width:0;position:relative;background:var(--card);border:1px solid var(--card-bd);
+    border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(46px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .tl-wrap.go .daycard{opacity:1;transform:none}
+  .daycard .dot{position:absolute;top:-7px;left:26px;width:14px;height:14px;border-radius:50%;
+    background:var(--orange);border:3px solid var(--cream-1);box-shadow:0 0 0 3px rgba(242,106,27,.22);z-index:3}
+  .daycard .daynum{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:var(--ink-soft)}
+  .daycard .date{font-family:var(--font-display);font-size:clamp(40px,5vw,62px);line-height:.9;margin:4px 0 2px}
+  .daycard .dow{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--ink-soft)}
+  .daycard .spacer{flex:1;min-height:26px}
+  .svcrow{border-top:1px solid var(--card-bd);padding-top:11px;margin-top:11px}
+  .svcrow:first-of-type{border-top:0;margin-top:0}
+  .svcrow .t{font-family:var(--font-cond);font-weight:600;letter-spacing:.03em;font-size:14px;color:var(--orange)}
+  .svcrow .t .wat{display:none;color:inherit;font-weight:600}
+  .svcrow .n{font-weight:600;font-size:15px;color:var(--ink);line-height:1.25;margin-top:2px}
+  /* day 1 red + up next */
+  .daycard.d1{background:linear-gradient(165deg,var(--red-1),var(--red-2));border-color:transparent;color:#fff}
+  .daycard.d1 .daynum,.daycard.d1 .dow{color:#ffc9b4}
+  .daycard.d1 .date{color:#fff}
+  .daycard.d1 .svcrow{border-color:rgba(255,255,255,.2)}
+  .daycard.d1 .svcrow .t{color:var(--gold-3)}
+  .daycard.d1 .svcrow .n{color:#fff}
+  .upnext{position:absolute;top:16px;right:14px;background:var(--gold-2);color:#2c0f07;
+    font-family:var(--font-cond);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:10px;
+    padding:5px 10px;border-radius:7px;animation:upPulse 1.8s ease-in-out infinite}
+  @keyframes upPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.85}}
+  /* day 6 gold summit */
+  .daycard.d6{background:linear-gradient(165deg,var(--gold-1),var(--gold-2));border-color:transparent}
+  .daycard.d6 .daynum,.daycard.d6 .dow{color:#7c3a06}
+  .daycard.d6 .date{color:#2c0f07}
+  .daycard.d6 .svcrow{border-color:rgba(120,60,10,.25)}
+  .daycard.d6 .svcrow .t{color:#8a1206}
+  .daycard.d6 .svcrow .n{color:#2c0f07}
+  .summit-tag{position:absolute;top:-30px;right:8px;font-family:var(--font-cond);font-weight:700;text-transform:uppercase;
+    letter-spacing:.2em;font-size:11px;color:var(--gold-1);display:flex;align-items:center;gap:5px}
+  /* live now highlight */
+  .daycard.islive{outline:3px solid var(--red-3);outline-offset:3px}
+
+  .tl-note{margin-top:22px;color:var(--ink-faint);font-size:13px;font-family:var(--font-cond);letter-spacing:.04em}
+  .addcal{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--ink);color:#fff;
+    text-decoration:none;font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;
+    padding:12px 20px;border-radius:999px;transition:.2s}
+  .addcal:hover{background:var(--red-2)}
+
+  /* staircase offsets (desktop) */
+  @media(min-width:860px){
+    .daycard.d1{margin-top:160px}
+    .daycard.d2{margin-top:128px}
+    .daycard.d3{margin-top:96px}
+    .daycard.d4{margin-top:64px}
+    .daycard.d5{margin-top:32px}
+    .daycard.d6{margin-top:0}
+  }
+  /* mobile: vertical stack */
+  @media(max-width:859px){
+    .tl-row{flex-direction:column}
+    .daycard{flex:none}
+    .daycard .spacer{display:none}
+    .summit-tag{position:static;margin-bottom:8px}
+  }
+
+  /* ---------- TABLE ---------- */
+  .tbl-section{background:linear-gradient(180deg,var(--cream-2),var(--cream-1))}
+  .sched{width:100%;border-collapse:separate;border-spacing:0;margin-top:34px;background:var(--card);
+    border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--card-bd)}
+  .sched th{background:var(--ink);color:#fff;font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.16em;
+    font-size:11px;font-weight:600;text-align:left;padding:14px 16px}
+  .sched td{padding:14px 16px;border-top:1px solid var(--card-bd);font-size:15px;vertical-align:middle}
+  .sched tr:nth-child(even) td{background:rgba(251,230,212,.4)}
+  .sched .d{font-family:var(--font-cond);font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;font-size:13px;white-space:nowrap}
+  .sched .svc{font-weight:600;color:var(--ink)}
+  .sched .est{font-family:var(--font-cond);font-weight:700;color:var(--red-2);font-size:17px;white-space:nowrap}
+  .sched .wat{font-family:var(--font-cond);color:var(--ink-soft);font-weight:600;font-size:15px;white-space:nowrap}
+  .sched tr.hdr-opening td,.sched tr.hdr-summit td{font-weight:700}
+  .badge-mini{display:inline-block;background:var(--gold-2);color:#2c0f07;font-family:var(--font-cond);font-weight:700;
+    text-transform:uppercase;letter-spacing:.1em;font-size:9px;padding:3px 7px;border-radius:5px;margin-left:8px;vertical-align:middle}
+
+  /* ---------- FLYER ---------- */
+  .flyer-section{background:
+      radial-gradient(90% 60% at 80% 0%,rgba(255,150,50,.18),transparent 60%),var(--cream-1)}
+  .flyer{
+    max-width:560px;margin:38px auto 0;color:#fff;border-radius:28px;overflow:hidden;position:relative;
+    background:
+      radial-gradient(120% 70% at 85% 0%,rgba(255,160,50,.5),transparent 55%),
+      radial-gradient(90% 60% at 0% 100%,rgba(216,58,43,.5),transparent 60%),
+      linear-gradient(160deg,#200904,#4a130a 60%,#6d1c0b);
+    box-shadow:0 40px 90px -40px rgba(120,30,5,.7);border:1px solid rgba(255,180,120,.25)}
+  .flyer-inner{padding:42px 38px 40px}
+  .flyer .fx-eyebrow{color:var(--gold-3);letter-spacing:.34em;text-align:center}
+  .flyer h3{font-family:var(--font-display);text-transform:uppercase;text-align:center;font-weight:400;line-height:.9;
+    font-size:clamp(52px,14vw,86px);margin:8px 0 2px;
+    background:linear-gradient(180deg,#fff,#ffcf9f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .flyer .ftheme{text-align:center;font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.3em;font-size:13px;color:#ffb98c}
+  .flyer .fchurch{text-align:center;margin:18px 0 4px;font-family:var(--font-cond);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:15px;color:#fff}
+  .flyer .fcity{text-align:center;font-family:var(--font-cond);letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:#ffcf9f}
+  .flyer .fdates{text-align:center;margin:16px auto 20px;display:inline-block;width:100%;
+    font-family:var(--font-cond);font-weight:600;letter-spacing:.1em;font-size:13px;color:#2c0f07;
+    background:linear-gradient(120deg,var(--gold-2),var(--gold-3));padding:9px;border-radius:10px}
+  .flyer-list{list-style:none;margin:6px 0 0}
+  .flyer-list li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.14)}
+  .flyer-list li:first-child{border-top:0}
+  .flyer-list .fday{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:#ffb98c;flex:0 0 74px}
+  .flyer-list .fsvc{flex:1;font-weight:600;font-size:15px}
+  .flyer-list .fsvc small{display:block;font-weight:400;font-size:11px;color:#e9b79b;font-family:var(--font-cond);letter-spacing:.06em;margin-top:1px}
+  .flyer-list .ftime{font-family:var(--font-display);font-size:22px;color:var(--gold-3);white-space:nowrap}
+  .flyer .ffoot{text-align:center;margin-top:24px;font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#ffcf9f;line-height:1.9}
+  .flyer .ffoot b{color:#fff}
+  .flyer-badge{position:absolute;top:22px;left:22px;font-family:var(--font-cond);font-weight:700;text-transform:uppercase;
+    letter-spacing:.14em;font-size:10px;color:#2c0f07;background:var(--gold-2);padding:5px 10px;border-radius:7px}
+
+  /* ---------- CONNECT ---------- */
+  .connect{background:linear-gradient(165deg,#2a0c05,#52150a);color:#fff;padding:70px 0}
+  .connect h2{font-family:var(--font-display);text-transform:uppercase;font-weight:400;font-size:clamp(28px,5vw,52px);line-height:.95}
+  .connect h2 span{color:var(--gold-3)}
+  .connect p{color:#f2c6ab;max-width:540px;margin-top:12px;line-height:1.6}
+  .conn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:34px}
+  .conn-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,200,160,.2);border-radius:16px;padding:22px}
+  .conn-card .k{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--gold-3)}
+  .conn-card .v{font-weight:600;font-size:18px;margin:6px 0 4px}
+  .conn-card .d{color:#e4b196;font-size:13px;line-height:1.5}
+  .conn-card a{color:#ffd9b8}
+  .footnote{margin-top:40px;color:#c98f73;font-size:12.5px;line-height:1.7;max-width:640px;font-family:var(--font-cond);letter-spacing:.03em}
+  .sitefoot{text-align:center;padding:26px;background:#1a0803;color:#8a5a45;font-size:12px;font-family:var(--font-cond);letter-spacing:.08em}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.go{opacity:1;transform:none}
+
+  /* ===== WALL / PRESENTATION MODE ===== */
+  #wallLaunch{position:fixed;right:18px;bottom:18px;z-index:500;display:inline-flex;align-items:center;gap:9px;
+    background:var(--ink);color:#fff;border:0;cursor:pointer;font-family:var(--font-cond);text-transform:uppercase;
+    letter-spacing:.14em;font-weight:600;font-size:13px;padding:13px 20px;border-radius:999px;box-shadow:var(--shadow)}
+  #wallLaunch:hover{background:var(--red-2)}
+  #wall{position:fixed;inset:0;z-index:9000;background:#120403;display:none;overflow:hidden}
+  #wall.on{display:block}
+  #wall.idle{cursor:none}
+  .stage{width:1920px;height:1080px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(1);transform-origin:center center}
+  .wslide{position:absolute;inset:0;opacity:0;visibility:hidden;display:flex;flex-direction:column;justify-content:center;
+    padding:96px 118px;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transform:translateX(44px)}
+  .wslide.active{opacity:1;visibility:visible;transform:none}
+  .ws-dark{background:radial-gradient(120% 90% at 82% 6%,rgba(255,150,45,.44),transparent 55%),
+    radial-gradient(90% 80% at 4% 100%,rgba(216,58,43,.42),transparent 60%),linear-gradient(160deg,#1e0803,#45120a 55%,#671b0b);color:#fff}
+  .ws-cream{background:radial-gradient(90% 70% at 85% 0%,rgba(255,160,50,.16),transparent 60%),linear-gradient(180deg,#fdf3ea,#fbe6d4);color:var(--ink)}
+  .ws-eye{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.4em;color:var(--gold-3);font-size:30px;font-weight:600}
+  .ws-cream .ws-eye{color:var(--orange)}
+  .ws-h{margin-bottom:26px}
+  .ws-h h3{font-family:var(--font-display);text-transform:uppercase;font-size:88px;line-height:.95;margin-top:6px}
+  .ws-h h3 span{color:var(--orange)}
+  /* slide 1 opening */
+  .s1 h2{font-family:var(--font-display);text-transform:uppercase;font-size:188px;line-height:.88;margin:14px 0 8px;
+    background:linear-gradient(180deg,#fff 42%,#ffd9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .s1 .church{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.2em;font-size:36px;font-weight:600}
+  .s1 .addr{font-family:var(--font-cond);letter-spacing:.12em;font-size:24px;color:#ffc9a3;margin-top:10px}
+  .s1 .cd{margin-top:52px;display:flex;align-items:center;gap:48px;flex-wrap:wrap}
+  .s1 .cd .l{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.2em;font-size:22px;color:#ffc9a3}
+  .s1 .cd .svc{font-family:var(--font-display);text-transform:uppercase;font-size:60px;line-height:1;color:#fff;margin:4px 0}
+  .s1 .cd .when{font-family:var(--font-cond);font-size:27px;color:var(--gold-3);letter-spacing:.05em}
+  .s1 .clock{display:flex;gap:30px}
+  .s1 .clock .u{text-align:center;min-width:120px}
+  .s1 .clock .n{font-family:var(--font-display);font-size:120px;line-height:1;
+    background:linear-gradient(180deg,var(--gold-3),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .s1 .clock .c{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.2em;font-size:20px;color:#e9b79b;margin-top:10px}
+  /* slide 2 theme */
+  .s2{justify-content:center}
+  .s2 .verse{font-family:var(--font-body);font-weight:500;font-size:62px;line-height:1.34;max-width:1580px;margin-top:38px}
+  .s2 .verse b{font-family:var(--font-display);font-weight:400;color:var(--gold-3);letter-spacing:.01em}
+  .s2 .ref{margin-top:48px;font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.3em;font-size:30px;color:#ffb98c}
+  /* slide 3 timeline */
+  .wtl{position:relative;flex:1;margin-top:6px}
+  .wtl-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+  .wtl-path{fill:none;stroke:url(#tlgradW);stroke-width:5;stroke-linecap:round;
+    stroke-dasharray:var(--wlen);stroke-dashoffset:var(--wlen);transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)}
+  .wtl.go .wtl-path{stroke-dashoffset:0}
+  .wtl-row{display:flex;gap:18px;align-items:flex-start;height:100%;position:relative;z-index:2}
+  .wcard{flex:1;min-width:0;position:relative;background:var(--card);border:1px solid var(--card-bd);border-radius:22px;
+    padding:22px 20px;height:440px;display:flex;flex-direction:column;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .wtl.go .wcard{opacity:1;transform:none}
+  .s3 .wcard.d1{margin-top:190px}.s3 .wcard.d2{margin-top:152px}.s3 .wcard.d3{margin-top:114px}
+  .s3 .wcard.d4{margin-top:76px}.s3 .wcard.d5{margin-top:38px}.s3 .wcard.d6{margin-top:0}
+  .wcard .wdot{position:absolute;top:-8px;left:28px;width:16px;height:16px;border-radius:50%;background:var(--orange);border:3px solid var(--cream-1);box-shadow:0 0 0 3px rgba(242,106,27,.2);z-index:3}
+  .wcard .wd{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.2em;font-size:16px;color:var(--ink-soft)}
+  .wcard .wn{font-family:var(--font-display);font-size:70px;line-height:.9;margin:4px 0 2px}
+  .wcard .wdow{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.18em;font-size:15px;color:var(--ink-soft)}
+  .wcard .wsp{flex:1;min-height:14px}
+  .wsvc{border-top:1px solid var(--card-bd);padding-top:11px;margin-top:11px}
+  .wsvc .wt{font-family:var(--font-cond);font-weight:600;font-size:22px;color:var(--orange)}
+  .wsvc .wnm{font-weight:600;font-size:22px;margin-top:2px;line-height:1.2}
+  .wcard.d1{background:linear-gradient(165deg,var(--red-1),var(--red-2));color:#fff;border-color:transparent}
+  .wcard.d1 .wd,.wcard.d1 .wdow{color:#ffc9b4}.wcard.d1 .wn{color:#fff}.wcard.d1 .wsvc{border-color:rgba(255,255,255,.22)}
+  .wcard.d1 .wt{color:var(--gold-3)}.wcard.d1 .wnm{color:#fff}
+  .wcard.d6{background:linear-gradient(165deg,var(--gold-1),var(--gold-2));border-color:transparent}
+  .wcard.d6 .wd,.wcard.d6 .wdow{color:#7c3a06}.wcard.d6 .wn{color:#2c0f07}.wcard.d6 .wsvc{border-color:rgba(120,60,10,.3)}
+  .wcard.d6 .wt{color:#8a1206}.wcard.d6 .wnm{color:#2c0f07}
+  .wup{position:absolute;top:18px;right:16px;background:var(--gold-2);color:#2c0f07;font-family:var(--font-cond);font-weight:700;
+    text-transform:uppercase;letter-spacing:.1em;font-size:14px;padding:5px 11px;border-radius:7px}
+  .wsummit{position:absolute;top:-36px;right:8px;font-family:var(--font-cond);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:15px;color:var(--gold-1)}
+  .wtl-foot{position:absolute;left:0;right:0;bottom:30px;text-align:center;z-index:4}
+  .wtl-foot span{display:inline-block;background:var(--red-2);color:#fff;font-family:var(--font-cond);font-weight:600;
+    text-transform:uppercase;letter-spacing:.12em;font-size:24px;padding:12px 34px;border-radius:999px;border:3px solid var(--gold-2)}
+  .wtl-foot b{color:var(--gold-3)}
+  /* slide 4 table */
+  .wsched{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:18px;overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid var(--card-bd)}
+  .wsched th{background:var(--ink);color:#fff;font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.14em;font-size:21px;text-align:left;padding:18px 28px;font-weight:600}
+  .wsched td{padding:15px 28px;border-top:1px solid var(--card-bd);font-size:30px}
+  .wsched tr:nth-child(even) td{background:rgba(251,230,212,.45)}
+  .wsched .d{font-family:var(--font-cond);font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;font-size:22px}
+  .wsched .svc{font-weight:600;color:var(--ink)}
+  .wsched .est{font-family:var(--font-cond);font-weight:700;color:var(--red-2);font-size:31px}
+  .wsched .wat{font-family:var(--font-cond);color:var(--ink-soft);font-weight:600;font-size:25px}
+  /* slide 5 connect */
+  .s5 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:38px}
+  .s5 .c{background:rgba(255,255,255,.06);border:1px solid rgba(255,200,160,.22);border-radius:20px;padding:36px}
+  .s5 .c .k{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.14em;font-size:22px;color:var(--gold-3)}
+  .s5 .c .v{font-weight:600;font-size:34px;margin:12px 0 10px}
+  .s5 .c .d{color:#e9b79b;font-size:25px;line-height:1.45}
+  /* controls */
+  .wall-ui{position:fixed;inset:0;z-index:9100;pointer-events:none;transition:opacity .4s}
+  #wall.idle .wall-ui{opacity:0}
+  .wnav{position:absolute;top:50%;transform:translateY(-50%);width:74px;height:74px;border-radius:50%;
+    background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:34px;cursor:pointer;
+    display:grid;place-items:center;pointer-events:auto;transition:background .2s}
+  .wnav:hover{background:rgba(0,0,0,.62)}
+  .wnav.prev{left:30px}.wnav.next{right:30px}
+  .wtop{position:absolute;top:24px;right:26px;display:flex;gap:12px;pointer-events:auto}
+  .wtop button{background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.28);color:#fff;font-family:var(--font-cond);
+    text-transform:uppercase;letter-spacing:.1em;font-size:14px;padding:9px 15px;border-radius:999px;cursor:pointer}
+  .wtop button:hover{background:rgba(0,0,0,.62)}
+  .wall-bottom{position:absolute;left:0;right:0;bottom:26px;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
+  .wdots{display:flex;gap:12px;pointer-events:auto}
+  .wdots button{width:13px;height:13px;border-radius:50%;border:0;background:rgba(255,255,255,.32);cursor:pointer;padding:0;transition:.25s}
+  .wdots button.on{background:var(--gold-3);width:34px;border-radius:7px}
+  .wprog{width:300px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+  .wprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--gold-3))}
+  @media(max-width:700px){#wallLaunch{font-size:11px;padding:10px 14px}}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brandmark">
+        <div class="shield">W</div>
+        <div><small>Winners Chapel International</small><b>Columbus, Ohio</b></div>
+      </div>
+      <div class="tz-pill">Eastern Time · EST</div>
+    </div>
+
+    <div class="hero-main">
+      <div class="eyebrow hero-eyebrow">Shiloh 2026 · Far Above</div>
+      <h1>Get Ready<br>for Impact</h1>
+      <div class="church">Winners Chapel International · Columbus, Ohio</div>
+      <p class="sub">The 28th edition of Shiloh — broadcast live from Faith Tabernacle, Canaanland, Ota. Six days, nine services, Tuesday 8 to Sunday 13 December 2026.</p>
+      <div class="estnote">◷ All service times shown in Columbus Eastern Time (EST)</div>
+    </div>
+  </div>
+
+  <div class="countdown-card" id="cdCard">
+    <div class="cd-left">
+      <div class="mono lbl" id="cdLbl">Next session · starts in</div>
+      <div class="svc" id="cdSvc">Opening Service</div>
+      <div class="when" id="cdWhen"></div>
+      <div class="cd-toggle" role="group" aria-label="Time zone">
+        <button data-tz="est" class="on">Columbus EST</button>
+        <button data-tz="wat">Canaanland WAT</button>
+      </div>
+    </div>
+    <div class="clock" id="clock">
+      <div class="unit"><div class="num" id="cdD">00</div><div class="cap">Days</div></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="num" id="cdH">00</div><div class="cap">Hrs</div></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="num" id="cdM">00</div><div class="cap">Min</div></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="num" id="cdS">00</div><div class="cap">Sec</div></div>
+    </div>
+    <div class="live-flag" id="liveFlag"><span class="dot"></span> Live now</div>
+  </div>
+</header>
+
+<!-- ===== TIMELINE ===== -->
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">The Programme</div>
+        <h2>Nine services<br>to the <span>summit</span></h2>
+      </div>
+      <p class="sec-sub">Each day climbs toward the Thanksgiving summit. Times are Columbus (EST) — tap a button to see the live Canaanland (WAT) times.</p>
+    </div>
+
+    <div class="cd-toggle" id="tlToggle" style="margin-top:6px">
+      <button data-tz="est" class="on">Columbus EST</button>
+      <button data-tz="wat">Canaanland WAT</button>
+    </div>
+
+    <div class="tl-wrap" id="tlWrap">
+      <svg class="tl-svg" id="tlSvg" preserveAspectRatio="none"><defs>
+        <linearGradient id="tlgrad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#d93a2b"/><stop offset=".5" stop-color="#f26a1b"/><stop offset="1" stop-color="#ffc23d"/>
+        </linearGradient></defs>
+        <path class="tl-path" id="tlPath" d=""/>
+      </svg>
+      <div class="tl-row" id="tlRow"></div>
+    </div>
+
+    <div class="tl-note">All times U.S. Eastern (EST), Columbus, Ohio · broadcast live from Canaanland, Ota.</div>
+    <a class="addcal" id="addCal" href="#" target="_blank" rel="noopener">＋ Add opening service to calendar</a>
+  </div>
+</section>
+
+<!-- ===== TABLE ===== -->
+<section class="block tbl-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">Full schedule</div>
+        <h2>Eastern Time <span>at a glance</span></h2>
+      </div>
+      <p class="sec-sub">The complete Shiloh 2026 program converted to Columbus, Ohio local time. WAT shown for reference.</p>
+    </div>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="sched">
+        <thead><tr><th>Day</th><th>Service</th><th>Columbus (EST)</th><th>Canaanland (WAT)</th></tr></thead>
+        <tbody id="schedBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLYER ===== -->
+<section class="block flyer-section">
+  <div class="wrap">
+    <div class="sec-head reveal" style="justify-content:center;text-align:center">
+      <div>
+        <div class="eyebrow" style="text-align:center">Share it</div>
+        <h2>The flyer</h2>
+      </div>
+    </div>
+    <div class="flyer reveal" id="flyer">
+      <div class="flyer-badge">EST · Columbus</div>
+      <div class="flyer-inner">
+        <div class="eyebrow fx-eyebrow">Far Above · Ephesians 1:20–21</div>
+        <h3>Shiloh<br>2026</h3>
+        <div class="ftheme">The 28th edition</div>
+        <div class="fchurch">Winners Chapel International</div>
+        <div class="fcity">Columbus, Ohio · Eastern Time</div>
+        <div style="text-align:center"><span class="fdates">TUE 8 — SUN 13 DECEMBER 2026</span></div>
+        <ul class="flyer-list" id="flyerList"></ul>
+        <div class="ffoot">Live from Canaanland, Ota · <b>YouTube @lfcww</b><br>Watch at your viewing centre · <b>Winners Chapel, Columbus</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONNECT ===== -->
+<section class="connect">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--gold-3)">Connect from Columbus</div>
+    <h2>Wherever you are,<br>you're <span>in</span></h2>
+    <p>Gather at the Columbus branch, join a viewing centre near you, or follow every session live online.</p>
+    <div class="conn-grid">
+      <div class="conn-card"><div class="k">01 · In person</div><div class="v">Winners Chapel, Columbus</div><div class="d">6124 Busch Boulevard, Columbus, OH 43229.</div></div>
+      <div class="conn-card"><div class="k">02 · Online</div><div class="v">YouTube Live</div><div class="d">Every session streams live — <a href="https://youtube.com/@lfcww" target="_blank" rel="noopener">youtube.com/@lfcww</a></div></div>
+      <div class="conn-card"><div class="k">03 · Media centre</div><div class="v">HD streams & radio</div><div class="d">HD video and DOMI audio at <a href="https://media.faithtabernacle.org.ng" target="_blank" rel="noopener">the Media Center</a>.</div></div>
+    </div>
+    <p class="footnote">Note: the times above are the live Canaanland broadcast converted to Columbus Eastern Time (EST). Because Nigeria is 6 hours ahead, the weekday morning sessions fall in the early hours and Thanksgiving at midnight EST — your local branch may arrange its own viewing times, so please confirm with the church.</p>
+  </div>
+</section>
+<div class="sitefoot">Shiloh 2026 · Far Above · Winners Chapel International, 6124 Busch Boulevard, Columbus, OH 43229 · Branch schedule in Eastern Time</div>
+
+<!-- ===== WALL / PRESENTATION MODE ===== -->
+<button id="wallLaunch">▶ Present on video wall</button>
+<div id="wall" aria-hidden="true">
+  <div class="stage" id="wStage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="tlgradW" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#d93a2b"/><stop offset=".5" stop-color="#f26a1b"/><stop offset="1" stop-color="#ffc23d"/>
+      </linearGradient></defs></svg>
+
+    <section class="wslide ws-dark s1">
+      <div class="ws-eye">Shiloh 2026 · Far Above</div>
+      <h2>Get Ready<br>for Impact</h2>
+      <div class="church">Winners Chapel International · Columbus, Ohio</div>
+      <div class="addr">6124 Busch Boulevard · Columbus, OH 43229 · Eastern Time (EST)</div>
+      <div class="cd">
+        <div class="blk">
+          <div class="l" id="wLbl">Next session · starts in</div>
+          <div class="svc" id="wSvc">Opening Service</div>
+          <div class="when" id="wWhen"></div>
+        </div>
+        <div class="clock" id="wClock">
+          <div class="u"><div class="n" id="wD">00</div><div class="c">Days</div></div>
+          <div class="u"><div class="n" id="wH">00</div><div class="c">Hrs</div></div>
+          <div class="u"><div class="n" id="wM">00</div><div class="c">Min</div></div>
+          <div class="u"><div class="n" id="wS">00</div><div class="c">Sec</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wslide ws-dark s2">
+      <div class="ws-eye">The Theme · Far Above</div>
+      <div class="verse">"…and set him at his own right hand in the heavenly places, <b>FAR ABOVE</b> all principality, and power, and might, and dominion, and every name that is named…"</div>
+      <div class="ref">Ephesians 1:20–21 · KJV</div>
+    </section>
+
+    <section class="wslide ws-cream s3">
+      <div class="ws-h"><div class="ws-eye">The Programme</div><h3>Nine Services to the <span>Summit</span></h3></div>
+      <div class="wtl" id="wTl">
+        <svg class="wtl-svg" id="wTlSvg" preserveAspectRatio="none"><path class="wtl-path" id="wTlPath" d=""/></svg>
+        <div class="wtl-row" id="wTlRow"></div>
+        <div class="wtl-foot"><span><b>Tue 8 — Sun 13 December 2026</b> &nbsp;·&nbsp; All times U.S. Eastern (EST)</span></div>
+      </div>
+    </section>
+
+    <section class="wslide ws-cream s4">
+      <div class="ws-h"><div class="ws-eye">Full Schedule</div><h3>Eastern Time <span>at a glance</span></h3></div>
+      <table class="wsched"><thead><tr><th>Day</th><th>Service</th><th>Columbus (EST)</th><th>Canaanland (WAT)</th></tr></thead><tbody id="wSched"></tbody></table>
+    </section>
+
+    <section class="wslide ws-dark s5">
+      <div class="ws-eye">Connect from Columbus</div>
+      <div class="ws-h"><h3 style="color:#fff">Wherever you are, you're <span style="color:var(--gold-3)">in</span></h3></div>
+      <div class="grid">
+        <div class="c"><div class="k">01 · In person</div><div class="v">Winners Chapel, Columbus</div><div class="d">6124 Busch Boulevard, Columbus, OH 43229</div></div>
+        <div class="c"><div class="k">02 · Online</div><div class="v">YouTube Live</div><div class="d">Every session streams live — youtube.com/@lfcww</div></div>
+        <div class="c"><div class="k">03 · Broadcast</div><div class="v">From Canaanland, Ota</div><div class="d">The live signal from Faith Tabernacle, Nigeria.</div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wall-ui">
+    <button class="wnav prev" id="wPrev" aria-label="Previous slide">‹</button>
+    <button class="wnav next" id="wNext" aria-label="Next slide">›</button>
+    <div class="wtop">
+      <button id="wPause">❚❚ Pause</button>
+      <button id="wFs">⛶ Fullscreen</button>
+      <button id="wExit">✕ Exit</button>
+    </div>
+    <div class="wall-bottom">
+      <div class="wdots" id="wDots">
+        <button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button><button aria-label="Slide 5"></button>
+      </div>
+      <div class="wprog"><i id="wProg"></i></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- SESSION DATA (EST = America/New_York, UTC-5 in December) ----
+const S = [
+  {day:1,dd:"08",mon:"Dec",wd:"Tue",svc:"Opening Service",est:"12:00 PM",wat:"18:00",iso:"2026-12-08T12:00:00-05:00",cls:"d1",upnext:true},
+  {day:2,dd:"09",mon:"Dec",wd:"Wed",rows:[
+    {n:"Hour of Visitation",est:"1:00 AM",wat:"07:00",iso:"2026-12-09T01:00:00-05:00"},
+    {n:"Encounter Night",est:"1:00 PM",wat:"19:00",iso:"2026-12-09T13:00:00-05:00"}]},
+  {day:3,dd:"10",mon:"Dec",wd:"Thu",rows:[
+    {n:"Hour of Visitation",est:"1:00 AM",wat:"07:00",iso:"2026-12-10T01:00:00-05:00"},
+    {n:"Encounter Night",est:"1:00 PM",wat:"19:00",iso:"2026-12-10T13:00:00-05:00"}]},
+  {day:4,dd:"11",mon:"Dec",wd:"Fri",rows:[
+    {n:"Hour of Visitation",est:"1:00 AM",wat:"07:00",iso:"2026-12-11T01:00:00-05:00"},
+    {n:"Encounter Night",est:"1:00 PM",wat:"19:00",iso:"2026-12-11T13:00:00-05:00"}]},
+  {day:5,dd:"12",mon:"Dec",wd:"Sat",svc:"Impartation Service",est:"1:00 AM",wat:"07:00",iso:"2026-12-12T01:00:00-05:00",cls:"d5"},
+  {day:6,dd:"13",mon:"Dec",wd:"Sun",svc:"Thanksgiving Service",est:"12:00 AM",wat:"06:00",iso:"2026-12-13T00:00:00-05:00",cls:"d6",summit:true}
+];
+
+// flatten to session list for countdown / table / flyer
+const SESS=[];
+S.forEach(d=>{
+  if(d.rows){d.rows.forEach(r=>SESS.push({...r,day:d.day,dd:d.dd,mon:d.mon,wd:d.wd}));}
+  else{SESS.push({n:d.svc,est:d.est,wat:d.wat,iso:d.iso,day:d.day,dd:d.dd,mon:d.mon,wd:d.wd,upnext:d.upnext,summit:d.summit});}
+});
+
+// ---- BUILD TIMELINE CARDS ----
+const row=document.getElementById('tlRow');
+S.forEach(d=>{
+  const c=document.createElement('div');
+  c.className='daycard '+(d.cls||('d'+d.day));
+  let inner=`<span class="dot"></span>`;
+  if(d.summit) inner+=`<div class="summit-tag">▲ Summit</div>`;
+  if(d.upnext) inner+=`<div class="upnext">Up next</div>`;
+  inner+=`<div class="daynum">Day ${d.day}</div><div class="date">${d.dd}</div><div class="dow">${d.mon} ${d.wd}</div><div class="spacer"></div>`;
+  const rows = d.rows ? d.rows : [{n:d.svc,est:d.est,wat:d.wat}];
+  rows.forEach(r=>{
+    inner+=`<div class="svcrow"><div class="t"><span class="est">${r.est} EST</span><span class="wat">${r.wat} WAT</span></div><div class="n">${r.n}</div></div>`;
+  });
+  c.innerHTML=inner;
+  c.dataset.iso=(d.rows?d.rows[0].iso:d.iso);
+  row.appendChild(c);
+});
+
+// ---- BUILD TABLE ----
+const tb=document.getElementById('schedBody');
+SESS.forEach(s=>{
+  const tr=document.createElement('tr');
+  let tag = s.upnext?'<span class="badge-mini">Opening</span>':(s.summit?'<span class="badge-mini">Summit</span>':'');
+  tr.innerHTML=`<td class="d">Day ${s.day} · ${s.wd} ${s.dd}</td><td class="svc">${s.n}${tag}</td><td class="est">${s.est}</td><td class="wat">${s.wat} WAT</td>`;
+  tb.appendChild(tr);
+});
+
+// ---- BUILD FLYER LIST ----
+const fl=document.getElementById('flyerList');
+S.forEach(d=>{
+  const rows=d.rows?d.rows:[{n:d.svc,est:d.est}];
+  rows.forEach((r,i)=>{
+    const li=document.createElement('li');
+    const dayLabel = i===0?`Day ${d.day}<br>${d.dd} ${d.wd}`:'';
+    li.innerHTML=`<span class="fday">${dayLabel}</span><span class="fsvc">${r.n}<small>${d.wd}, ${d.mon} ${d.dd}</small></span><span class="ftime">${r.est}</span>`;
+    fl.appendChild(li);
+  });
+});
+
+// ---- TIMEZONE TOGGLE ----
+let curTz='est';
+function setTz(tz){
+  curTz=tz;
+  document.querySelectorAll('.svcrow .est').forEach(e=>e.style.display = tz==='est'?'inline':'none');
+  document.querySelectorAll('.svcrow .wat').forEach(e=>e.style.display = tz==='wat'?'inline':'none');
+  document.querySelectorAll('.cd-toggle').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tz===tz)));
+  renderCountdown();
+}
+document.querySelectorAll('.cd-toggle button').forEach(b=>b.addEventListener('click',()=>setTz(b.dataset.tz)));
+
+// ---- COUNTDOWN ----
+const elD=document.getElementById('cdD'),elH=document.getElementById('cdH'),elM=document.getElementById('cdM'),elS=document.getElementById('cdS');
+function nextSession(){
+  const now=Date.now();
+  for(const s of SESS){ if(new Date(s.iso).getTime()+2*3600*1000 > now) return s; }
+  return null;
+}
+function liveSession(){
+  const now=Date.now();
+  for(const s of SESS){ const t=new Date(s.iso).getTime(); if(now>=t && now<=t+2*3600*1000) return s; }
+  return null;
+}
+function renderCountdown(){
+  const live=liveSession();
+  const card=document.getElementById('cdCard');
+  const clock=document.getElementById('clock'), flag=document.getElementById('liveFlag');
+  // live highlight on cards
+  document.querySelectorAll('.daycard').forEach(c=>c.classList.remove('islive'));
+  if(live){
+    clock.style.display='none'; flag.style.display='flex';
+    document.getElementById('cdLbl').textContent='Happening now';
+    document.getElementById('cdSvc').textContent=live.n;
+    document.getElementById('cdWhen').innerHTML=`Day ${live.day} · <b>${curTz==='est'?live.est+' EST':live.wat+' WAT'}</b> · ${live.wd}`;
+    return;
+  }
+  clock.style.display='flex'; flag.style.display='none';
+  const s=nextSession();
+  if(!s){document.getElementById('cdLbl').textContent='Shiloh 2026';document.getElementById('cdSvc').textContent='Far Above';document.getElementById('cdWhen').textContent='See you next year';elD.textContent=elH.textContent=elM.textContent=elS.textContent='00';return;}
+  document.getElementById('cdLbl').textContent='Next session · starts in';
+  document.getElementById('cdSvc').textContent=s.n;
+  document.getElementById('cdWhen').innerHTML=`${s.wd}, ${s.mon} ${s.dd} · <b>${curTz==='est'?s.est+' EST':s.wat+' WAT'}</b>`;
+  let diff=Math.max(0,new Date(s.iso).getTime()-Date.now());
+  const d=Math.floor(diff/864e5);diff-=d*864e5;
+  const h=Math.floor(diff/36e5);diff-=h*36e5;
+  const m=Math.floor(diff/6e4);diff-=m*6e4;
+  const sec=Math.floor(diff/1e3);
+  elD.textContent=String(d).padStart(2,'0');elH.textContent=String(h).padStart(2,'0');
+  elM.textContent=String(m).padStart(2,'0');elS.textContent=String(sec).padStart(2,'0');
+}
+renderCountdown();setInterval(renderCountdown,1000);
+
+// ---- ADD TO CALENDAR (opening service, EST) ----
+document.getElementById('addCal').href=
+ "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Shiloh 2026 · Opening Service (Columbus EST)")+
+ "&dates=20261208T170000Z/20261208T200000Z"+
+ "&details="+encodeURIComponent("Opening Service of Shiloh 2026, live from Faith Tabernacle, Canaanland. 12:00 PM EST in Columbus, Ohio. Watch: youtube.com/@lfcww")+
+ "&location="+encodeURIComponent("Winners Chapel International, Columbus, Ohio");
+
+// ---- DRAW TIMELINE CONNECTOR ----
+function drawPath(){
+  const wrap=document.getElementById('tlWrap'),svg=document.getElementById('tlSvg'),path=document.getElementById('tlPath');
+  const cards=[...document.querySelectorAll('.daycard')];
+  const wr=wrap.getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${wr.width} ${wr.height}`);
+  const pts=cards.map(c=>{const r=c.querySelector('.dot').getBoundingClientRect();return{x:r.left-wr.left+r.width/2,y:r.top-wr.top+r.height/2};});
+  if(pts.length<2)return;
+  let dd=`M ${pts[0].x} ${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){
+    const p0=pts[i-1],p1=pts[i];const mx=(p0.x+p1.x)/2;
+    dd+=` C ${mx} ${p0.y}, ${mx} ${p1.y}, ${p1.x} ${p1.y}`;
+  }
+  path.setAttribute('d',dd);
+  const len=path.getTotalLength();
+  path.style.setProperty('--len',len);
+}
+window.addEventListener('resize',()=>{drawPath();});
+
+// ---- REVEAL ON SCROLL ----
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const tlWrap=document.getElementById('tlWrap');
+const tlio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  drawPath();
+  document.querySelectorAll('.daycard').forEach((c,i)=>{c.style.transitionDelay=(i*0.12)+'s';});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>tlWrap.classList.add('go')));
+  tlio.unobserve(e.target);
+}});},{threshold:.2});
+window.addEventListener('load',()=>{drawPath();tlio.observe(tlWrap);});
+drawPath();
+
+// ===== WALL / PRESENTATION MODE =====
+(function(){
+  const wall=document.getElementById('wall');
+  const stage=document.getElementById('wStage');
+  const slides=[...wall.querySelectorAll('.wslide')];
+  const dots=[...document.querySelectorAll('.wdots button')];
+  const progI=document.getElementById('wProg');
+  const pauseBtn=document.getElementById('wPause');
+  const DUR=[9000,10000,15000,14000,9000];
+  let idx=0,timer=null,paused=false,idleT=null,built=false;
+
+  function fit(){const s=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+
+  function build(){
+    if(built)return;built=true;
+    const wrow=document.getElementById('wTlRow');
+    S.forEach(d=>{
+      const c=document.createElement('div');
+      c.className='wcard '+(d.cls||('d'+d.day));
+      let h=`<span class="wdot"></span>`;
+      if(d.summit)h+=`<div class="wsummit">▲ Summit</div>`;
+      if(d.upnext)h+=`<div class="wup">Up next</div>`;
+      h+=`<div class="wd">Day ${d.day}</div><div class="wn">${d.dd}</div><div class="wdow">${d.mon} ${d.wd}</div><div class="wsp"></div>`;
+      const rows=d.rows?d.rows:[{n:d.svc,est:d.est}];
+      rows.forEach(r=>{h+=`<div class="wsvc"><div class="wt">${r.est} EST</div><div class="wnm">${r.n}</div></div>`;});
+      c.innerHTML=h;wrow.appendChild(c);
+    });
+    const tb=document.getElementById('wSched');
+    SESS.forEach(s=>{const tr=document.createElement('tr');
+      tr.innerHTML=`<td class="d">Day ${s.day} · ${s.wd} ${s.dd}</td><td class="svc">${s.n}</td><td class="est">${s.est}</td><td class="wat">${s.wat} WAT</td>`;
+      tb.appendChild(tr);});
+  }
+
+  function wDraw(){
+    const wrap=document.getElementById('wTl'),svg=document.getElementById('wTlSvg'),path=document.getElementById('wTlPath');
+    const cards=[...wrap.querySelectorAll('.wcard')];
+    const W=wrap.clientWidth,H=wrap.clientHeight;
+    if(!W||!cards.length)return;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const pts=cards.map(c=>{const dot=c.querySelector('.wdot');return{x:c.offsetLeft+dot.offsetLeft+dot.offsetWidth/2,y:c.offsetTop+dot.offsetTop+dot.offsetHeight/2};});
+    if(pts.length<2)return;
+    let dd=`M ${pts[0].x} ${pts[0].y}`;
+    for(let i=1;i<pts.length;i++){const p0=pts[i-1],p1=pts[i];const mx=(p0.x+p1.x)/2;dd+=` C ${mx} ${p0.y}, ${mx} ${p1.y}, ${p1.x} ${p1.y}`;}
+    path.setAttribute('d',dd);path.style.setProperty('--wlen',path.getTotalLength());
+  }
+  function triggerTimeline(){
+    const wtl=document.getElementById('wTl');
+    wtl.classList.remove('go');
+    [...wtl.querySelectorAll('.wcard')].forEach((c,i)=>c.style.transitionDelay=(i*0.1)+'s');
+    wDraw();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>wtl.classList.add('go')));
+  }
+
+  function resetProg(dur){
+    if(!progI)return;
+    progI.style.transition='none';progI.style.width='0%';
+    void progI.offsetWidth;
+    if(paused)return;
+    progI.style.transition=`width ${dur}ms linear`;progI.style.width='100%';
+  }
+  function freezeProg(){if(!progI)return;const w=getComputedStyle(progI).width;progI.style.transition='none';progI.style.width=w;}
+
+  function clearT(){if(timer){clearTimeout(timer);timer=null;}}
+  function startT(){clearT();resetProg(DUR[idx]);if(paused)return;timer=setTimeout(next,DUR[idx]);}
+
+  function show(n){
+    idx=((n%slides.length)+slides.length)%slides.length;
+    slides.forEach((s,i)=>s.classList.toggle('active',i===idx));
+    dots.forEach((d,i)=>d.classList.toggle('on',i===idx));
+    updateWallCd();
+    if(idx===2)triggerTimeline();
+    startT();
+  }
+  function next(){show(idx+1);}
+  function prev(){show(idx-1);}
+
+  function togglePause(){
+    paused=!paused;pauseBtn.textContent=paused?'▶ Play':'❚❚ Pause';
+    if(paused){clearT();freezeProg();}else{startT();}
+  }
+
+  function armIdle(){clearTimeout(idleT);wall.classList.remove('idle');idleT=setTimeout(()=>wall.classList.add('idle'),2600);}
+
+  function requestFS(){const el=document.documentElement;if(el.requestFullscreen){el.requestFullscreen().catch(()=>{});}}
+
+  function open(fs){
+    build();wall.classList.add('on');wall.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+    fit();paused=false;pauseBtn.textContent='❚❚ Pause';show(0);armIdle();
+    if(fs)requestFS();
+    if(location.hash!=='#wall')history.replaceState(null,'','#wall');
+  }
+  function close(){
+    wall.classList.remove('on');wall.setAttribute('aria-hidden','true');document.body.style.overflow='';clearT();
+    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    if(location.hash==='#wall')history.replaceState(null,'',location.pathname+location.search);
+  }
+
+  // live countdown for slide 1
+  function wSet(id,v){const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,'0');}
+  function updateWallCd(){
+    if(!wall.classList.contains('on'))return;
+    const live=liveSession(),s=live||nextSession();
+    const clock=document.getElementById('wClock');
+    if(!s){document.getElementById('wLbl').textContent='Shiloh 2026';document.getElementById('wSvc').textContent='Far Above';document.getElementById('wWhen').textContent='To God be the glory';clock.style.visibility='hidden';return;}
+    document.getElementById('wLbl').textContent=live?'Happening now':'Next session · starts in';
+    document.getElementById('wSvc').textContent=s.n;
+    document.getElementById('wWhen').textContent=`${s.wd}, ${s.mon} ${s.dd} · ${s.est} EST`;
+    if(live){clock.style.visibility='hidden';return;}
+    clock.style.visibility='visible';
+    let diff=Math.max(0,new Date(s.iso).getTime()-Date.now());
+    const d=Math.floor(diff/864e5);diff-=d*864e5;const h=Math.floor(diff/36e5);diff-=h*36e5;const m=Math.floor(diff/6e4);diff-=m*6e4;const sec=Math.floor(diff/1e3);
+    wSet('wD',d);wSet('wH',h);wSet('wM',m);wSet('wS',sec);
+  }
+  setInterval(updateWallCd,1000);
+
+  // wiring
+  document.getElementById('wallLaunch').addEventListener('click',()=>open(true));
+  document.getElementById('wPrev').addEventListener('click',()=>{prev();armIdle();});
+  document.getElementById('wNext').addEventListener('click',()=>{next();armIdle();});
+  document.getElementById('wExit').addEventListener('click',close);
+  document.getElementById('wFs').addEventListener('click',requestFS);
+  pauseBtn.addEventListener('click',()=>{togglePause();armIdle();});
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);armIdle();}));
+  wall.addEventListener('mousemove',armIdle);
+  let tx=0;
+  wall.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+  wall.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():prev();}armIdle();});
+  document.addEventListener('keydown',e=>{
+    if(!wall.classList.contains('on'))return;
+    if(e.key==='ArrowRight'){next();}
+    else if(e.key==='ArrowLeft'){prev();}
+    else if(e.key===' '){e.preventDefault();togglePause();}
+    else if(e.key==='Escape'){close();}
+    else if(e.key==='f'||e.key==='F'){requestFS();}
+    armIdle();
+  });
+  window.addEventListener('resize',()=>{if(wall.classList.contains('on')){fit();if(idx===2)wDraw();}});
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#wall'&&!wall.classList.contains('on'))open(false);
+    else if(location.hash!=='#wall'&&wall.classList.contains('on'))close();
+  });
+  if(location.hash==='#wall')window.addEventListener('load',()=>open(false));
+})();
+</script>
+</body>
+</html>
