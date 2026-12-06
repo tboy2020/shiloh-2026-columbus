@@ -221,6 +221,21 @@
   .flyer-badge{position:absolute;top:22px;left:22px;font-family:var(--font-cond);font-weight:700;text-transform:uppercase;
     letter-spacing:.14em;font-size:10px;color:#2c0f07;background:var(--gold-2);padding:5px 10px;border-radius:7px}
 
+  /* ---------- LANGUAGES ---------- */
+  .lang-section{background:linear-gradient(180deg,var(--cream-1),var(--cream-2))}
+  .lang-group{margin-top:30px}
+  .lglab2{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.2em;font-weight:600;font-size:12px;color:var(--orange);margin-bottom:16px;display:flex;align-items:center;gap:14px}
+  .lglab2::after{content:"";flex:1;height:1px;background:var(--card-bd)}
+  .lang-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .lcard2{flex:1 1 140px;max-width:200px;background:var(--card);border:1px solid var(--card-bd);border-radius:14px;
+    padding:18px 14px;text-align:center;box-shadow:0 10px 24px -18px rgba(120,60,30,.5);transition:transform .25s,box-shadow .25s}
+  .lcard2:hover{transform:translateY(-3px);box-shadow:0 16px 32px -16px rgba(242,106,27,.55)}
+  .lcard2 .na2{font-family:var(--font-body);font-weight:700;font-size:21px;color:var(--ink);line-height:1.15}
+  .lcard2.ng .na2{color:var(--red-2)}
+  .lcard2 .en2{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:var(--ink-faint);margin-top:8px}
+  .lang-cta{text-align:center;margin-top:30px;font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--ink-soft)}
+  .lang-cta b{color:var(--orange)}
+
   /* ---------- CONNECT ---------- */
   .connect{background:linear-gradient(165deg,#2a0c05,#52150a);color:#fff;padding:70px 0}
   .connect h2{font-family:var(--font-display);text-transform:uppercase;font-weight:400;font-size:clamp(28px,5vw,52px);line-height:.95}
@@ -480,6 +495,45 @@
   </div>
 </section>
 
+<!-- ===== LANGUAGES ===== -->
+<section class="block lang-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">Translated live</div>
+        <h2>In your <span>language</span></h2>
+      </div>
+      <p class="sec-sub">Every Shiloh session is interpreted live into twelve languages — nine global and three Nigerian. Find yours and connect at <b>shiloh2026.org</b>.</p>
+    </div>
+
+    <div class="lang-group reveal">
+      <div class="lglab2">Nine global languages</div>
+      <div class="lang-grid">
+        <div class="lcard2"><div class="na2">Français</div><div class="en2">French</div></div>
+        <div class="lcard2"><div class="na2">Español</div><div class="en2">Spanish</div></div>
+        <div class="lcard2"><div class="na2">中文</div><div class="en2">Chinese</div></div>
+        <div class="lcard2"><div class="na2">Português</div><div class="en2">Portuguese</div></div>
+        <div class="lcard2"><div class="na2">Deutsch</div><div class="en2">German</div></div>
+        <div class="lcard2"><div class="na2">Türkçe</div><div class="en2">Turkish</div></div>
+        <div class="lcard2"><div class="na2">Italiano</div><div class="en2">Italian</div></div>
+        <div class="lcard2"><div class="na2">Nederlands</div><div class="en2">Dutch</div></div>
+        <div class="lcard2"><div class="na2" dir="rtl">العربية</div><div class="en2">Arabic</div></div>
+      </div>
+    </div>
+
+    <div class="lang-group reveal">
+      <div class="lglab2">Three Nigerian languages</div>
+      <div class="lang-grid">
+        <div class="lcard2 ng"><div class="na2">Yorùbá</div><div class="en2">Yoruba</div></div>
+        <div class="lcard2 ng"><div class="na2">Nnọọ</div><div class="en2">Igbo</div></div>
+        <div class="lcard2 ng"><div class="na2">Sannu</div><div class="en2">Hausa</div></div>
+      </div>
+    </div>
+
+    <div class="lang-cta reveal">Find your language &amp; connect at <b>shiloh2026.org</b></div>
+  </div>
+</section>
+
 <!-- ===== CONNECT ===== -->
 <section class="connect">
   <div class="wrap">
@@ -491,7 +545,7 @@
       <div class="conn-card"><div class="k">02 · Online</div><div class="v">YouTube Live</div><div class="d">Every session streams live — <a href="https://youtube.com/@lfcww" target="_blank" rel="noopener">youtube.com/@lfcww</a></div></div>
       <div class="conn-card"><div class="k">03 · Media centre</div><div class="v">HD streams & radio</div><div class="d">HD video and DOMI audio at <a href="https://media.faithtabernacle.org.ng" target="_blank" rel="noopener">the Media Center</a>.</div></div>
     </div>
-    <p class="footnote">Note: the times above are the live Canaanland broadcast converted to Columbus Eastern Time (EST). Because Nigeria is 6 hours ahead, the weekday morning sessions (plus Saturday's Impartation and Sunday's Thanksgiving) fall at midnight EST, while the Opening and the Encounter Nights are at noon EST — your local branch may arrange its own viewing times, so please confirm with the church.</p>
+    <p class="footnote">Note: the times above are the live Canaanland broadcast converted to Columbus Eastern Time (EST). Because Nigeria is 6 hours ahead, the weekday morning sessions and Saturday's Impartation fall at midnight EST, while the Opening and the Encounter Nights are at noon EST. Sunday's Thanksgiving is the exception — the Columbus branch gathers at 9:00 AM local (the Canaanland service runs at 6:00 AM WAT). Your local branch may arrange its own viewing times, so please confirm with the church.</p>
   </div>
 </section>
 <div class="sitefoot">Shiloh 2026 · Far Above · Winners Chapel International, 6124 Busch Boulevard, Columbus, OH 43229 · Branch schedule in Eastern Time</div>
@@ -614,7 +668,7 @@ const S = [
     {n:"Hour of Visitation",est:"12:00 AM",wat:"06:00",iso:"2026-12-11T00:00:00-05:00"},
     {n:"Encounter Night",est:"12:00 PM",wat:"18:00",iso:"2026-12-11T12:00:00-05:00"}]},
   {day:5,dd:"12",mon:"Dec",wd:"Sat",svc:"Impartation Service",est:"12:00 AM",wat:"06:00",iso:"2026-12-12T00:00:00-05:00",cls:"d5"},
-  {day:6,dd:"13",mon:"Dec",wd:"Sun",svc:"Thanksgiving Service",est:"12:00 AM",wat:"06:00",iso:"2026-12-13T00:00:00-05:00",cls:"d6",summit:true}
+  {day:6,dd:"13",mon:"Dec",wd:"Sun",svc:"Thanksgiving Service",est:"9:00 AM",wat:"06:00",iso:"2026-12-13T09:00:00-05:00",cls:"d6",summit:true}
 ];
 
 // flatten to session list for countdown / table / flyer
