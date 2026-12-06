@@ -327,6 +327,18 @@
   .s5 .c .k{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.14em;font-size:22px;color:var(--gold-3)}
   .s5 .c .v{font-weight:600;font-size:34px;margin:12px 0 10px}
   .s5 .c .d{color:#e9b79b;font-size:25px;line-height:1.45}
+  /* slide 6 languages */
+  .s6{justify-content:center}
+  .s6 .lgroup{margin-top:8px}
+  .s6 .lglab{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.3em;font-size:25px;color:var(--gold-3);margin:20px 0 14px;display:flex;align-items:center;gap:20px}
+  .s6 .lglab::after{content:"";flex:1;height:2px;background:rgba(255,209,102,.3)}
+  .s6 .lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .s6 .lchip{background:rgba(255,241,226,.06);border:1px solid rgba(255,209,102,.26);border-radius:16px;padding:15px 18px;text-align:center}
+  .s6 .lchip.ng{background:rgba(255,201,110,.1);border-color:rgba(255,209,102,.5)}
+  .s6 .lchip .en{font-family:var(--font-body);font-weight:700;font-size:37px;color:#fff;line-height:1.05}
+  .s6 .lchip .na{font-family:var(--font-body);font-weight:600;font-size:30px;color:var(--gold-2);margin-top:6px;line-height:1.1}
+  .s6 .lcta{margin-top:28px;text-align:center;font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.14em;font-size:27px;color:#ffc9a3}
+  .s6 .lcta b{color:var(--gold-3);font-family:var(--font-display);letter-spacing:.03em;font-size:34px}
   /* controls */
   .wall-ui{position:fixed;inset:0;z-index:9100;pointer-events:none;transition:opacity .4s}
   #wall.idle .wall-ui{opacity:0}
@@ -533,6 +545,33 @@
       <table class="wsched"><thead><tr><th>Day</th><th>Service</th><th>Columbus (EST)</th><th>Canaanland (WAT)</th></tr></thead><tbody id="wSched"></tbody></table>
     </section>
 
+    <section class="wslide ws-dark s6">
+      <div class="ws-h"><div class="ws-eye">Translated Live</div><h3>In Your <span>Language</span></h3></div>
+      <div class="lgroup">
+        <div class="lglab">Nine Global Languages</div>
+        <div class="lgrid">
+          <div class="lchip"><div class="en">French</div><div class="na">Français</div></div>
+          <div class="lchip"><div class="en">Spanish</div><div class="na">Español</div></div>
+          <div class="lchip"><div class="en">Chinese</div><div class="na">中文</div></div>
+          <div class="lchip"><div class="en">Portuguese</div><div class="na">Português</div></div>
+          <div class="lchip"><div class="en">German</div><div class="na">Deutsch</div></div>
+          <div class="lchip"><div class="en">Turkish</div><div class="na">Türkçe</div></div>
+          <div class="lchip"><div class="en">Italian</div><div class="na">Italiano</div></div>
+          <div class="lchip"><div class="en">Dutch</div><div class="na">Nederlands</div></div>
+          <div class="lchip"><div class="en">Arabic</div><div class="na" dir="rtl">العربية</div></div>
+        </div>
+      </div>
+      <div class="lgroup">
+        <div class="lglab">Three Nigerian Languages</div>
+        <div class="lgrid">
+          <div class="lchip ng"><div class="en">Yoruba</div><div class="na">Yorùbá</div></div>
+          <div class="lchip ng"><div class="en">Igbo</div><div class="na">Nnọọ</div></div>
+          <div class="lchip ng"><div class="en">Hausa</div><div class="na">Sannu</div></div>
+        </div>
+      </div>
+      <div class="lcta">Find your language &amp; connect at <b>shiloh2026.org</b></div>
+    </section>
+
     <section class="wslide ws-dark s5">
       <div class="ws-eye">Connect from Columbus</div>
       <div class="ws-h"><h3 style="color:#fff">Wherever you are, you're <span style="color:var(--gold-3)">in</span></h3></div>
@@ -554,7 +593,7 @@
     </div>
     <div class="wall-bottom">
       <div class="wdots" id="wDots">
-        <button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button><button aria-label="Slide 5"></button>
+        <button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button><button aria-label="Slide 5"></button><button aria-label="Slide 6"></button>
       </div>
       <div class="wprog"><i id="wProg"></i></div>
     </div>
@@ -723,7 +762,7 @@ drawPath();
   const dots=[...document.querySelectorAll('.wdots button')];
   const progI=document.getElementById('wProg');
   const pauseBtn=document.getElementById('wPause');
-  const DUR=[9000,10000,15000,14000,9000];
+  const DUR=[9000,10000,15000,14000,12000,9000];
   let idx=0,timer=null,paused=false,idleT=null,built=false;
 
   function fit(){const s=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
